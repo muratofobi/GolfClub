@@ -1,0 +1,129 @@
+.home-collection {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .home-collection {
+    padding: 5rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-collection {
+    padding: 5rem 2rem;
+  }
+}
+
+.home-collection-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .home-collection-header {
+    margin-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-collection-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.home-eyebrow {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--color-brand-muted, #6b6b6b);
+  margin-bottom: 0.5rem;
+}
+
+.home-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.875rem;
+  line-height: 1.2;
+  color: var(--color-brand-ink, #111111);
+}
+
+@media (min-width: 640px) {
+  .home-title {
+    font-size: 2.25rem;
+  }
+}
+
+.home-product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 1.5rem;
+  row-gap: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .home-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2rem;
+    row-gap: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.home-loading {
+  padding: 5rem 0;
+  display: flex;
+  justify-content: center;
+  color: var(--color-brand-muted, #6b6b6b);
+}
+
+.home-spin {
+  animation: home-spin 1s linear infinite;
+}
+
+@keyframes home-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.home-empty {
+  padding: 5rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-brand-muted, #6b6b6b);
+}
+
+.home-cta-wrapper {
+  margin-top: 3.5rem;
+  text-align: center;
+}
+
+.home-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.75rem;
+  border: 1px solid var(--color-brand-ink, #111111);
+  color: var(--color-brand-ink, #111111);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.home-cta-link:hover,
+.home-cta-link:active {
+  background-color: var(--color-brand-ink, #111111);
+  color: var(--color-brand-bg, #faf9f6);
+}

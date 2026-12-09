@@ -1,0 +1,258 @@
+.videos-section {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .videos-section {
+    padding: 4rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .videos-section {
+    padding: 4rem 2rem;
+  }
+}
+
+/* Üst Başlık & Instagram Butonu */
+.videos-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .videos-header {
+    flex-direction: row;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+}
+
+.videos-eyebrow {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--color-brand-muted, #6b6b6b);
+  margin-bottom: 0.5rem;
+}
+
+.videos-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.875rem;
+  line-height: 1.2;
+  color: var(--color-brand-ink, #111111);
+}
+
+@media (min-width: 640px) {
+  .videos-title {
+    font-size: 2.25rem;
+  }
+}
+
+.videos-ig-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--color-brand-ink, #111111);
+  color: var(--color-brand-ink, #111111);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  transition: color 0.5s ease-in-out, border-color 0.5s ease-in-out;
+}
+
+@media (min-width: 640px) {
+  .videos-ig-btn {
+    align-self: auto;
+  }
+}
+
+.videos-ig-btn:hover,
+.videos-ig-btn:active {
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.videos-ig-btn-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(
+    45deg,
+    #fcaf45 0%,
+    #f77737 25%,
+    #e1306c 50%,
+    #c13584 75%,
+    #833ab4 100%
+  );
+  transition: opacity 0.5s ease-in-out;
+}
+
+.videos-ig-btn:hover .videos-ig-btn-bg,
+.videos-ig-btn:active .videos-ig-btn-bg {
+  opacity: 1;
+}
+
+.videos-ig-btn-content {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Video Izgarası */
+.videos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .videos-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Video Kartı */
+.videos-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  background-color: var(--color-brand-ink, #111111);
+  border: 1px solid var(--color-brand-border, #e5e5e5);
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.videos-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.videos-card:hover .videos-media,
+.videos-card:active .videos-media {
+  transform: scale(1.05);
+}
+
+.videos-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(17, 17, 17, 0.85) 0%,
+    transparent 55%,
+    rgba(17, 17, 17, 0.25) 100%
+  );
+  pointer-events: none;
+}
+
+.videos-mute-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: none;
+  background-color: rgba(17, 17, 17, 0.6);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.videos-mute-btn:hover,
+.videos-mute-btn:active {
+  background-color: rgba(17, 17, 17, 0.9);
+}
+
+.videos-card-footer {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.videos-card-tag {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 0.25rem;
+}
+
+.videos-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.videos-card-arrow {
+  flex-shrink: 0;
+  opacity: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.videos-card:hover .videos-card-arrow,
+.videos-card:active .videos-card-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Yükleniyor & Boş Durum */
+.videos-loading {
+  padding: 5rem 0;
+  display: flex;
+  justify-content: center;
+  color: var(--color-brand-muted, #6b6b6b);
+}
+
+.videos-spin {
+  animation: videos-spin 1s linear infinite;
+}
+
+@keyframes videos-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.videos-empty {
+  padding: 5rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-brand-muted, #6b6b6b);
+}

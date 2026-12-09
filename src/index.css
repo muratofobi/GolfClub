@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  /* Golf Club Ana Renk Paleti */
+  --color-brand-bg: #f7f5f0;       /* Ana arka plan */
+  --color-brand-ink: #11111f;      /* Ana metin ve buton rengi */
+  --color-brand-surface: #ffffff;  /* Kart içi zemin */
+  --color-brand-border: #e5e1d8;   /* İnce çerçeve tonu (#f7f5f0 türevi) */
+  --color-brand-muted: #5a5a66;    /* İkincil açıklama metinleri (#11111f türevi) */
+  /* TODO: İleride 3. bir vurgu rengi seçilirse --color-brand-accent olarak buraya eklenecek */
+
+  /* Font Aileleri */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+/* Mobil kaydırma çubuklarını gizlemek için yardımcı sınıf */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes shopier-wave {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translateY(-5.5px);
+    opacity: 1;
+  }
+}
+
+.shopier-letter {
+  display: inline-block;
+  animation: shopier-wave 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
